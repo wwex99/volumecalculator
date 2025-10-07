@@ -1,0 +1,28 @@
+# .golangci.yml
+
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  enable-all: true
+  disable:
+    - funlen        # откл ограничение длины функций
+    - gocyclo       # откл сложность циклов 
+    - lll           # откл ограничения длины строки 
+
+issues:
+  exclude-use-default: false
+
+output:
+  formats:
+    - format: colored-line-number
+
+  sort-results: true
+
+linters-settings:
+  revive:
+    rules:
+      - name: exported
+        severity: off
+
